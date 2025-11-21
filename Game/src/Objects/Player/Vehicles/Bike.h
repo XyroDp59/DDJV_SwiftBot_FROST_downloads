@@ -33,7 +33,8 @@ public:
 
 	Bike(Player* player, RendererParameters params);
 	
-	void OnFixedUpdate(float fixedDeltaTime) override ;
+	void OnPreFixedUpdate(float fixedDeltaTime) override ;
+	void OnFixedUpdate(float fixedDeltaTime) override;
 	void OnLateUpdate(float deltaTime) override ;
 
 	void OnCollisionEnter(BodyOnContactParameters params, float deltaTime) override;
@@ -43,16 +44,35 @@ public:
 	
 	void OnLeftRightInput(float deltaTime, float leftRightInput) override;
 	void OnAccelerateInput(float deltaTime, float upDownInput) override;
-	void OnBrake(float deltaTime) override;
-	//void OnSpecial(float deltaTime) override;
+	void OnBrake(float deltaTime, bool handBrakeInput) override;
+	void OnSpecial(float deltaTime, bool specialInput) override;
 
 	JPH::BodyID Appear() override;
 	void Disappear() override;
 
-private:
-	JPH::MotorcycleController* motoController;
+	void ProcessBikeInput(float deltaTime);
 
-	float _forward = 0.0f;
-	float _previousForward = 1.0f;
-	float _right = 0.0f;
+private:
+	JPH::VehicleConstraint* mConstraint = nullptr;
+	JPH::MotorcycleController* mController = nullptr;
+	JPH::Body* _body;
+	Vehicle* _vehicle;
+
+	Timer _specialDriftTimer;
+	float _specialDriftMaxDuration = 100; // in milliseconds
+	float _specialDriftPower = 250;
+	float _specialDriftRotationPower = -20;
+	float _speedAtDriftStart = 0;
+
+	float _maxSpeed = 30;
+
+	float _forward = 0;
+	float _right = 0;
+	float _previousForward = 0;
+	float _brake = 0;
+
+	float _leftRightInput = 0;
+	float _upDownInput = 0;
+	bool _handBrakeInput = false;
+	bool _specialInput = false;
 };
