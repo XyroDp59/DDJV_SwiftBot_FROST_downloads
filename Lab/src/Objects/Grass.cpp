@@ -48,14 +48,14 @@ Grass::Grass()
     _params.Time = 0.0f;
     _params.TopColor = DirectX::XMFLOAT4(0.4f, 0.8f, 0.3f, 1.0f);
     _params.BottomColor = DirectX::XMFLOAT4(0.2f, 0.4f, 0.1f, 1.0f);
-    _params.BladeWidth = 0.05f;
+    _params.BladeWidth = 0.25f;
     _params.BladeWidthRandom = 0.02f;
-    _params.BladeHeight = 0.5f;
+    _params.BladeHeight = 1.5f;
     _params.BladeHeightRandom = 0.3f;
     _params.BladeForward = 0.38f;
     _params.BladeCurve = 2.0f;
     _params.BendRotationRandom = 0.2f;
-    _params.TessellationFactor = 64.0f;
+    _params.TessellationFactor = 32.0f;
     _params.WindStrength = 1.0f;
     //_params.WindFrequency = DirectX::XMFLOAT2(0.05f, 0.05f);
 
