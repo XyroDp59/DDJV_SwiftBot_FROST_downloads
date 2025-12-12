@@ -5,7 +5,7 @@ Entities:
     Meta:
       Name: Grass
     Transform:
-      Position: [-0.053040385, 0, -0.81576884]
+      Position: [0, 0, 0]
       Rotation: [0, 0, 0, 1]
       Scale: [1, 1, 1]
     StaticMesh:
@@ -15,4 +15,5 @@ Entities:
         Depth: 1
     Scriptable:
       Scripts:
-        - GrassScript
+        - Grass
+        - GrassLayer
