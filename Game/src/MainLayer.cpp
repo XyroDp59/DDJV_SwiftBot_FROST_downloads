@@ -111,7 +111,7 @@ MainLayer::OnFixedUpdate(float deltaTime)
                                                 EulerAngles{ 90_deg, 180_deg, 0_deg },
                                                 Vector3{ 0.05f, 0.05f, 0.05f },
                                                 _player.get());
-            _portal2 = std::make_shared<Portal>(Vector3{ -22, 54, 87 },
+            _portal2 = std::make_shared<Portal>(Vector3{ -22, 54, 90 },
                                                 EulerAngles{ 90_deg, 135_deg, 0_deg },
                                                 Vector3{ 0.05f, 0.05f, 0.05f },
                                                 _player.get());
@@ -123,7 +123,7 @@ MainLayer::OnFixedUpdate(float deltaTime)
                                                 EulerAngles{ 90_deg, 180_deg, 0_deg },
                                                 Vector3{ 0.05f, 0.05f, 0.05f },
                                                 _player.get());
-            _portal4 = std::make_shared<Portal>(Vector3{ -23, 63, 23 },
+            _portal4 = std::make_shared<Portal>(Vector3{ -23, 68, 23 },
                                                 EulerAngles{ 90_deg, 180_deg, 0_deg },
                                                 Vector3{ 0.05f, 0.05f, 0.05f },
                                                 _player.get());
